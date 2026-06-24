@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ethos Talento Humano | Selección y evaluación con carácter</title>
+<meta name="description" content="Consultora de psicología organizacional en San Isidro, Lima. Selección de personal, evaluación psicolaboral, assessment center y gestión por competencias con rigor técnico y ética profesional." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F6F5F0;
+    --ink:#16211D;
+    --brand:#14534A;
+    --brand-900:#0C2E28;
+    --brand-700:#114A41;
+    --accent:#D2A24C;
+    --accent-700:#B5872F;
+    --muted:#5A6862;
+    --mist:#E7ECE7;
+    --line:rgba(18,40,34,.12);
+    --line-soft:rgba(18,40,34,.08);
+    --paper-on-dark:#EDF1EC;
+    --radius:14px;
+    --maxw:1180px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Hanken Grotesk",system-ui,sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;overflow-x:hidden;
+  }
+  [id]{scroll-margin-top:88px}
+  h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .serif{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.01em}
+
+  /* eyebrow */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--brand);
+  }
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--accent)}
+  .on-dark .eyebrow{color:var(--accent)}
+  .on-dark .eyebrow::before{background:var(--accent)}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:0;
+    font-family:inherit;font-size:15px;font-weight:700;letter-spacing:-.01em;
+    padding:14px 22px;border-radius:999px;transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s;
+  }
+  .btn-primary{background:var(--accent);color:#241803}
+  .btn-primary:hover{background:var(--accent-700);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+  .on-dark .btn-ghost{color:var(--paper-on-dark);border-color:rgba(255,255,255,.22)}
+  .on-dark .btn-ghost:hover{border-color:var(--accent);color:#fff}
+  .btn .arr{transition:transform .25s var(--ease)}
+  .btn:hover .arr{transform:translateX(3px)}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,245,240,.82);backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s,background .3s;
+  }
+  header.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 24px -18px rgba(12,46,40,.5)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+  .brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:23px;letter-spacing:-.03em}
+  .brand .dot{color:var(--accent)}
+  .brand small{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{font-size:15px;font-weight:600;color:var(--ink);opacity:.82;transition:opacity .2s,color .2s}
+  .nav-links a:hover{opacity:1;color:var(--brand)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px;color:var(--ink)}
+  .nav-mobile-cta{display:none}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:74px 0 86px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(40px,6vw,68px)}
+  .hero h1 .em{color:var(--brand)}
+  .hero p.lead{margin-top:24px;font-size:19px;color:var(--muted);max-width:42ch}
+  .hero-actions{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px}
+  .hero-meta{margin-top:40px;display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+  .hero-meta div span{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--brand)}
+  .hero-meta div small{font-size:13px;color:var(--muted);font-weight:600}
+
+  /* hero card / ethos motif */
+  .ethos-card{
+    position:relative;background:var(--brand-900);color:var(--paper-on-dark);
+    border-radius:24px;padding:42px 38px;overflow:hidden;
+    box-shadow:0 40px 80px -50px rgba(12,46,40,.9);
+  }
+  .ethos-card::after{
+    content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;
+    background:radial-gradient(circle,rgba(210,162,76,.28),transparent 70%);
+  }
+  .ethos-card .greek{font-family:"Fraunces",serif;font-style:italic;font-size:64px;line-height:1;color:var(--accent)}
+  .ethos-card .greek b{font-style:normal;font-weight:500}
+  .ethos-card .def{margin-top:14px;font-size:15px;color:rgba(237,241,236,.78);max-width:30ch}
+  .triad{margin-top:30px;display:flex;flex-direction:column;gap:2px;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+  .triad-row{display:flex;align-items:baseline;gap:14px;padding:9px 0}
+  .triad-row .gk{font-family:"Fraunces",serif;font-style:italic;color:var(--accent);font-size:18px;min-width:74px}
+  .triad-row .tx{font-size:14.5px;color:rgba(237,241,236,.86)}
+
+  /* sections */
+  .section{padding:92px 0}
+  .section-head{max-width:60ch}
+  .section-head h2{font-size:clamp(28px,3.6vw,42px);margin-top:16px}
+  .section-head p{margin-top:16px;color:var(--muted);font-size:18px}
+  .section.tint{background:var(--mist)}
+  .section.dark{background:var(--brand-900);color:var(--paper-on-dark)}
+  .section.dark .section-head p{color:rgba(237,241,236,.74)}
+
+  /* trust strip */
+  .trust{padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .trust-inner{display:flex;align-items:center;gap:34px;flex-wrap:wrap;justify-content:center}
+  .trust .lbl{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .logo-chip{
+    font-weight:800;letter-spacing:-.02em;font-size:19px;color:#9aa7a0;
+    opacity:.85;filter:grayscale(1);transition:color .2s,opacity .2s
+  }
+  .logo-chip:hover{color:var(--brand);opacity:1}
+
+  /* services */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 26px 28px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;
+    display:flex;flex-direction:column;gap:12px;min-height:230px;
+  }
+  .tint .card{background:#fff}
+  .card:hover{transform:translateY(-5px);box-shadow:0 30px 50px -36px rgba(12,46,40,.55);border-color:transparent}
+  .card .num{font-family:"Fraunces",serif;font-style:italic;color:var(--accent-700);font-size:18px}
+  .card h3{font-size:20px;letter-spacing:-.02em}
+  .card p{font-size:15px;color:var(--muted)}
+
+  /* method / process */
+  .steps{margin-top:50px;display:grid;gap:0}
+  .step{
+    display:grid;grid-template-columns:88px 1fr;gap:28px;align-items:start;
+    padding:26px 0;border-top:1px solid rgba(255,255,255,.14)
+  }
+  .step:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+  .step .st-num{font-family:"Fraunces",serif;font-style:italic;font-size:34px;color:var(--accent)}
+  .step h3{font-size:21px;color:#fff}
+  .step p{margin-top:8px;color:rgba(237,241,236,.74);font-size:15.5px;max-width:60ch}
+
+  /* pillars */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+  .pillar{padding:30px 24px;border-radius:var(--radius);background:#fff;border:1px solid var(--line)}
+  .pillar .gk{font-family:"Fraunces",serif;font-style:italic;font-size:30px;color:var(--brand)}
+  .pillar .tag{display:block;margin-top:4px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-700)}
+  .pillar h3{margin-top:14px;font-size:19px}
+  .pillar p{margin-top:9px;font-size:15px;color:var(--muted)}
+
+  /* testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:50px}
+  .quote{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px}
+  .quote .mark{font-family:"Fraunces",serif;font-style:italic;font-size:46px;line-height:0;color:var(--accent);height:22px;display:block}
+  .quote p{font-size:16px;color:var(--ink)}
+  .quote .who{margin-top:18px;font-size:14px}
+  .quote .who b{display:block;font-weight:700}
+  .quote .who span{color:var(--muted)}
+
+  /* faq */
+  .faq{margin-top:46px;max-width:820px}
+  .faq-item{border-top:1px solid var(--line)}
+  .faq-item:last-child{border-bottom:1px solid var(--line)}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:0;cursor:pointer;font-family:inherit;
+    padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;
+    font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.01em
+  }
+  .faq-q .ic{flex:none;width:24px;height:24px;position:relative;transition:transform .3s var(--ease)}
+  .faq-q .ic::before,.faq-q .ic::after{content:"";position:absolute;background:var(--brand);border-radius:2px}
+  .faq-q .ic::before{top:11px;left:3px;right:3px;height:2px}
+  .faq-q .ic::after{left:11px;top:3px;bottom:3px;width:2px;transition:opacity .3s}
+  .faq-item.open .faq-q .ic::after{opacity:0}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
+  .faq-a p{padding:0 0 22px;color:var(--muted);font-size:16px;max-width:68ch}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;margin-top:48px;align-items:start}
+  .contact-info h3{font-size:24px}
+  .contact-info p{margin-top:14px;color:rgba(237,241,236,.78);font-size:16px;max-width:40ch}
+  .info-list{margin-top:28px;display:flex;flex-direction:column;gap:18px}
+  .info-list div b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .info-list div span{font-size:16px;color:var(--paper-on-dark)}
+  form{background:var(--paper);border-radius:18px;padding:30px;color:var(--ink)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+  .field input,.field textarea{
+    width:100%;font-family:inherit;font-size:15px;padding:13px 14px;
+    border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);transition:border-color .2s
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--brand)}
+  .field textarea{resize:vertical;min-height:110px}
+  form .btn-primary{width:100%;justify-content:center;margin-top:6px}
+  .form-note{margin-top:12px;font-size:12.5px;color:var(--muted);text-align:center}
+
+  /* footer */
+  footer{background:var(--brand-900);color:rgba(237,241,236,.8);padding:60px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-brand .brand{color:#fff}
+  .foot-brand p{margin-top:16px;font-size:15px;color:rgba(237,241,236,.6);max-width:34ch}
+  .foot-col h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+  .foot-col a{display:block;font-size:15px;color:rgba(237,241,236,.78);padding:6px 0;transition:color .2s}
+  .foot-col a:hover{color:#fff}
+  .foot-bottom{padding-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(237,241,236,.5)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* responsive */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .cards,.pillars{grid-template-columns:1fr 1fr}
+    .quotes{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr;gap:34px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:680px){
+    body{font-size:16px}
+    [id]{scroll-margin-top:74px}
+    .wrap{padding:0 20px}
+    .nav{height:64px}
+    .brand{font-size:21px}
+    .brand small{display:none}
+    .nav-links{
+      position:fixed;inset:64px 0 auto 0;background:var(--paper);flex-direction:column;
+      align-items:flex-start;gap:0;padding:8px 20px 22px;border-bottom:1px solid var(--line);
+      transform:translateY(-140%);transition:transform .35s var(--ease);box-shadow:0 22px 40px -30px rgba(0,0,0,.5)
+    }
+    .nav-links.open{transform:none}
+    .nav-links a{width:100%;padding:15px 0;border-bottom:1px solid var(--line-soft);font-size:17px;opacity:1}
+    .nav-mobile-cta{display:block;width:100%;padding-top:16px;border:0}
+    .nav-mobile-cta .btn{width:100%;justify-content:center}
+    .menu-btn{display:block}
+    .nav-cta .btn-ghost,.nav-cta .btn-primary{display:none}
+    .hero{padding:48px 0 60px}
+    .hero h1{font-size:clamp(33px,9vw,46px)}
+    .hero p.lead{font-size:17px;margin-top:20px;max-width:none}
+    .hero-actions{margin-top:28px}
+    .hero-meta{gap:20px 26px;margin-top:32px;padding-top:20px}
+    .hero-meta div span{font-size:23px}
+    .ethos-card{padding:30px 24px;border-radius:20px}
+    .ethos-card .greek{font-size:48px}
+    .ethos-card .def{max-width:none}
+    .triad-row{gap:12px}
+    .triad-row .gk{min-width:62px;font-size:16px}
+    .trust-inner{gap:16px 22px}
+    .logo-chip{font-size:16px}
+    .section{padding:58px 0}
+    .section-head p{font-size:16px}
+    .cards,.pillars{grid-template-columns:1fr}
+    .card{min-height:0}
+    .step{grid-template-columns:46px 1fr;gap:16px;padding:22px 0}
+    .step .st-num{font-size:25px}
+    .step h3{font-size:19px}
+    .quote{padding:26px 22px}
+    .faq-q{font-size:16.5px;padding:20px 0}
+    .contact-grid{gap:30px}
+    form{padding:22px}
+    .foot-grid{grid-template-columns:1fr;gap:30px}
+    .foot-bottom{flex-direction:column;gap:8px}
+  }
+  @media (max-width:420px){
+    .wrap{padding:0 16px}
+    .hero h1{font-size:30px}
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .hero-actions .btn{width:100%;justify-content:center}
+    .hero-meta{gap:16px}
+    .hero-meta div{flex:1 1 42%}
+    .ethos-card .greek{font-size:42px}
+    .btn{padding:13px 18px}
+    .section-head h2{font-size:26px}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Ethos Talento Humano - inicio">
+      Ethos<span class="dot">.</span><small>Talento Humano</small>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#servicios">Servicios</a>
+      <a href="#metodo">El método</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+      <div class="nav-mobile-cta">
+        <a class="btn btn-primary" href="#contacto">Agenda una reunión <span class="arr">→</span></a>
+      </div>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="#nosotros">Conócenos</a>
+      <a class="btn btn-primary" href="#contacto">Agenda una reunión <span class="arr">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Psicología organizacional · San Isidro, Lima</span>
+      <h1 style="margin-top:20px">Decisiones de talento con <span class="em serif">carácter</span>.</h1>
+      <p class="lead">Seleccionamos, evaluamos y desarrollamos personas con rigor técnico, ética profesional y absoluta confidencialidad. Para que cada contratación sea una buena decisión, no una apuesta.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contacto">Agenda una reunión <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#metodo">Conoce el método</a>
+      </div>
+      <div class="hero-meta">
+        <div><span>+12</span><small>años acompañando empresas</small></div>
+        <div><span>+800</span><small>procesos de selección cerrados</small></div>
+        <div><span>96%</span><small>permanencia al primer año</small></div>
+      </div>
+    </div>
+
+    <div class="ethos-card reveal" aria-hidden="false">
+      <div class="greek"><b>ê</b>thos</div>
+      <p class="def">Del griego <i>ἦθος</i>: el carácter y la credibilidad que inspiran confianza. Es el principio que da nombre —y forma— a todo lo que hacemos.</p>
+      <div class="triad">
+        <div class="triad-row"><span class="gk">êthos</span><span class="tx">Ética y confidencialidad en cada proceso.</span></div>
+        <div class="triad-row"><span class="gk">lógos</span><span class="tx">Evidencia e instrumentos validados, no corazonadas.</span></div>
+        <div class="triad-row"><span class="gk">páthos</span><span class="tx">Trato humano con empresas y candidatos.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap trust-inner">
+    <span class="lbl">Confían en nosotros</span>
+    <span class="logo-chip">NorAndina</span>
+    <span class="logo-chip">Grupo Lima</span>
+    <span class="logo-chip">Vértice</span>
+    <span class="logo-chip">Andes Retail</span>
+    <span class="logo-chip">Cumbre</span>
+    <span class="logo-chip">Solaris</span>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Servicios</span>
+      <h2>Soluciones integrales de gestión del talento</h2>
+      <p>Acompañamos a tu organización en cada etapa del ciclo de vida del talento, con metodología validada y reportes claros que sustentan tus decisiones.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <span class="num">01</span>
+        <h3>Reclutamiento y selección</h3>
+        <p>Atraemos y seleccionamos al talento que tu organización necesita mediante búsquedas estructuradas por competencias y entrevistas por incidentes críticos.</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">02</span>
+        <h3>Evaluación psicolaboral</h3>
+        <p>Pruebas psicométricas validadas e informes claros que estiman el ajuste al cargo y el potencial de desarrollo de cada candidato.</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">03</span>
+        <h3>Assessment center</h3>
+        <p>Ejercicios situacionales y simulaciones que permiten observar competencias en acción, más allá de lo que dice un currículum.</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">04</span>
+        <h3>Gestión por competencias</h3>
+        <p>Diseñamos perfiles de cargo, diccionarios y modelos de competencias a la medida de la cultura y la estrategia de tu empresa.</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">05</span>
+        <h3>Capacitación y desarrollo</h3>
+        <p>Programas de formación y desarrollo organizacional que fortalecen el liderazgo, el trabajo en equipo y las habilidades clave.</p>
+      </div>
+      <div class="card reveal" style="background:var(--brand);border-color:transparent;color:var(--paper-on-dark)">
+        <span class="num" style="color:var(--accent)">→</span>
+        <h3 style="color:#fff">¿No estás seguro de qué necesitas?</h3>
+        <p style="color:rgba(237,241,236,.82)">Conversemos tu caso. Diseñamos una propuesta a la medida de tu organización.</p>
+        <a class="btn btn-ghost" href="#contacto" style="margin-top:auto;align-self:flex-start">Hablemos <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METODO -->
+<section class="section dark on-dark" id="metodo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">El método Ethos</span>
+      <h2 style="color:#fff">Un proceso estructurado, de principio a fin</h2>
+      <p>Cada búsqueda sigue una secuencia rigurosa y trazable. Así garantizamos decisiones sustentadas en evidencia y un acompañamiento cercano en cada etapa.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="st-num">01</div><div><h3>Levantamiento del perfil</h3><p>Entendemos el cargo, la cultura y las competencias críticas junto a tu equipo. Definimos qué significa "el candidato correcto" para esta posición.</p></div></div>
+      <div class="step reveal"><div class="st-num">02</div><div><h3>Atracción y reclutamiento</h3><p>Activamos canales especializados y búsqueda directa para llegar al mejor talento, incluso a quienes no están en búsqueda activa.</p></div></div>
+      <div class="step reveal"><div class="st-num">03</div><div><h3>Evaluación por competencias</h3><p>Entrevistas estructuradas, psicometría validada y assessment center. Triangulamos información para reducir el sesgo.</p></div></div>
+      <div class="step reveal"><div class="st-num">04</div><div><h3>Informe y recomendación</h3><p>Entregamos un informe técnico claro con una terna sustentada, fortalezas, riesgos y recomendaciones de desarrollo.</p></div></div>
+      <div class="step reveal"><div class="st-num">05</div><div><h3>Seguimiento</h3><p>Acompañamos la incorporación y evaluamos el ajuste durante los primeros meses para asegurar una contratación sostenible.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS / PILARES -->
+<section class="section tint" id="nosotros">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Por qué Ethos</span>
+      <h2>Nuestro nombre es nuestra promesa</h2>
+      <p>Ethos nació de un grupo de psicólogos organizacionales que detectaron una necesidad concreta en el mercado peruano: servicios de talento técnicamente sólidos, éticos y confiables. Sostenemos esa promesa sobre los tres modos de la persuasión de Aristóteles.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="gk">êthos</div><span class="tag">Ética</span>
+        <h3>Confianza y confidencialidad</h3>
+        <p>Procesos reservados y decisiones que respetan a cada persona evaluada. La integridad no es negociable.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="gk">lógos</div><span class="tag">Rigor</span>
+        <h3>Método y evidencia</h3>
+        <p>Instrumentos validados, entrevistas estructuradas y datos. Recomendamos con sustento, no con intuición.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="gk">páthos</div><span class="tag">Cercanía</span>
+        <h3>Acompañamiento humano</h3>
+        <p>Estamos presentes en cada etapa, para la empresa y para el candidato. Las personas no son expedientes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Testimonios</span>
+      <h2>Lo que dicen quienes confían en nosotros</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote reveal">
+        <span class="mark">“</span>
+        <p>El trabajo de Ethos fue clave para robustecer nuestros procesos de selección. Aportaron objetividad, calidad técnica y una mirada profesional que nos permitió decidir mejor.</p>
+        <div class="who"><b>[Nombre del cliente]</b><span>Jefa de RR. HH. · [Empresa]</span></div>
+      </div>
+      <div class="quote reveal">
+        <span class="mark">“</span>
+        <p>Desde el primer contacto sentimos cercanía y profesionalismo. La comunicación fue clara en todo el proceso y la terna que nos presentaron se ajustó exactamente al perfil.</p>
+        <div class="who"><b>[Nombre del cliente]</b><span>Gerente General · [Empresa]</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section tint" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Resolvemos tus dudas</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item">
+        <button class="faq-q">¿Cómo aseguran que el candidato sea el adecuado para mi empresa? <span class="ic"></span></button>
+        <div class="faq-a"><p>Partimos de un levantamiento detallado del perfil y la cultura de tu organización. Sobre esa base aplicamos un proceso integral —entrevistas estructuradas, pruebas psicométricas validadas y assessment center— que triangula información para reducir el sesgo y predecir el desempeño.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Qué pruebas psicológicas aplican? <span class="ic"></span></button>
+        <div class="faq-a"><p>Trabajamos con instrumentos estandarizados y validados según el nivel y las competencias del cargo: pruebas de aptitudes cognitivas, inventarios de personalidad, evaluación de competencias y dinámicas situacionales. La batería se define a la medida de cada proceso.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cómo garantizan la confidencialidad y el trato ético? <span class="ic"></span></button>
+        <div class="faq-a"><p>La confidencialidad es un pilar de nuestro trabajo. La información de candidatos y empresas se maneja de forma reservada y se comparte únicamente con las partes autorizadas, siguiendo los principios éticos del ejercicio de la psicología.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿En cuánto tiempo cierran un proceso de selección? <span class="ic"></span></button>
+        <div class="faq-a"><p>Depende de la complejidad y el nivel del cargo, pero la mayoría de procesos se cierra entre 3 y 6 semanas. Definimos tiempos y entregables contigo al inicio de cada búsqueda.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Atienden empresas fuera de Lima? <span class="ic"></span></button>
+        <div class="faq-a"><p>Sí. Operamos desde San Isidro y atendemos procesos a nivel nacional, con evaluaciones presenciales o remotas según la necesidad de cada cliente.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section dark on-dark" id="contacto">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Contacto</span>
+      <h2 style="color:#fff">Conversemos sobre tu próximo proceso</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p>Déjanos tus datos y un consultor te contactará a la brevedad. También puedes escribirnos directamente.</p>
+        <div class="info-list">
+          <div><b>Oficina</b><span>Av. [Dirección], San Isidro · Lima, Perú</span></div>
+          <div><b>Correo</b><span>contacto@ethostalentohumano.pe</span></div>
+          <div><b>Teléfono</b><span>+51 [000 000 000]</span></div>
+          <div><b>LinkedIn</b><span>/company/ethos-talento-humano</span></div>
+        </div>
+      </div>
+      <!-- Reemplaza la URL de action por tu endpoint de Formspree -->
+      <form action="https://formspree.io/f/TU_ID_FORMSPREE" method="POST" class="reveal">
+        <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" required placeholder="Tu nombre" /></div>
+        <div class="field"><label for="empresa">Empresa</label><input id="empresa" name="empresa" type="text" placeholder="Nombre de tu empresa" /></div>
+        <div class="field"><label for="email">Correo</label><input id="email" name="email" type="email" required placeholder="tucorreo@empresa.com" /></div>
+        <div class="field"><label for="mensaje">¿En qué te ayudamos?</label><textarea id="mensaje" name="mensaje" placeholder="Cuéntanos sobre el cargo o el proyecto..."></textarea></div>
+        <button class="btn btn-primary" type="submit">Enviar mensaje <span class="arr">→</span></button>
+        <p class="form-note">Al enviar aceptas el tratamiento confidencial de tus datos.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="brand" style="color:#fff">Ethos<span class="dot">.</span></span>
+        <p>Consultora de psicología organizacional. Talento humano evaluado con rigor y carácter, desde San Isidro para todo el Perú.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Servicios</h4>
+        <a href="#servicios">Reclutamiento y selección</a>
+        <a href="#servicios">Evaluación psicolaboral</a>
+        <a href="#servicios">Assessment center</a>
+        <a href="#servicios">Gestión por competencias</a>
+      </div>
+      <div class="foot-col">
+        <h4>Empresa</h4>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#metodo">El método</a>
+        <a href="#faq">Preguntas frecuentes</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Ethos Talento Humano S.A.C. Todos los derechos reservados.</span>
+      <span>Hecho con carácter · San Isidro, Lima</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // header scroll state
+  const header = document.querySelector('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false');
+  }));
+
+  // faq accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        if(o!==item){o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null;}
+      });
+      item.classList.toggle('open', !isOpen);
+      a.style.maxHeight = isOpen ? null : a.scrollHeight + 'px';
+    });
+  });
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // keep an open FAQ correctly sized after resize / rotation
+  let rz;
+  window.addEventListener('resize', () => {
+    clearTimeout(rz);
+    rz = setTimeout(() => {
+      const open = document.querySelector('.faq-item.open .faq-a');
+      if(open){ open.style.maxHeight = open.scrollHeight + 'px'; }
+    }, 120);
+  });
+</script>
+</body>
+</html>
